@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barışalım mı?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #fdf2f8;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+    .buttons {
+      display: flex;
+      gap: 20px;
+      margin-top: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+    #yesBtn { background: #4ade80; }
+    #noBtn { background: #f87171; }
+    img {
+      position: absolute;
+      bottom: 0;
+      width: 200px;
+    }
+  </style>
+</head>
+<body>  <h1 id="mainTitle">Barışalım mı?</h1>  <div class="buttons">
+    <button id="yesBtn">Evet</button>
+    <button id="noBtn">Hayır</button>
+  </div>
+  <p id="warningMsg" style="margin-top:15px; font-size:1.2rem; color:#b91c1c;"></p><script>
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const title = document.getElementById("mainTitle");
+  let noSize = 1;
+
+  noBtn.addEventListener("click", () => {
+    if (title.textContent === "Barışalım mı?") {
+      title.textContent = "Emin misin?";
+    } else {
+      alert("kuzen yaz pls");
+    }
+  });
+
+  yesBtn.addEventListener("click", () => {
+    if (title.textContent === "Barışalım mı?") {
+      alert("özür dilerim kuzen yaz");
+    } else {
+      noSize += 0.25;
+      noBtn.style.transform = `scale(${noSize})`;
+    }
+  });
+</script></body>
+</html>
+</html>
